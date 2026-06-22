@@ -1,0 +1,10 @@
+# Скопируйте этот файл как config.properties и пропишите свои значения.
+# Реальный config.properties в репозиторий не кладётся (см. .gitignore).
+#
+# Значения можно переопределить переменными окружения:
+#   DB_URL, DB_USER, DB_PASSWORD.
+# Если заданы и файл, и переменные — приоритет у переменных.
+
+db.url=jdbc:postgresql://localhost:5432/lab3
+db.user=lab3
+db.password=lab3

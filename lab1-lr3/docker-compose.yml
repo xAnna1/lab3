@@ -1,0 +1,34 @@
+# PostgreSQL для ЛР3.
+# Поднять:    docker compose up -d
+# Остановить: docker compose down
+# Сбросить:   docker compose down -v   (вместе с данными)
+#
+# При первом старте контейнер автоматически выполнит schema.sql
+# (всё, что лежит в /docker-entrypoint-initdb.d/).
+#
+# Логин/пароль/имя БД ниже совпадают с config.properties.example,
+# поэтому достаточно просто скопировать пример:
+#   cp config.properties.example config.properties
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: lr3-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: lab3
+      POSTGRES_USER: lab3
+      POSTGRES_PASSWORD: lab3
+    ports:
+      - "5432:5432"
+    volumes:
+      - lr3-postgres-data:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab3 -d lab3"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  lr3-postgres-data:
